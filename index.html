@@ -259,7 +259,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--em)}
  </div>
  <div class="cols">
   <div class="card full"><h2>Tônicos, especiais, arremessáveis e óleos</h2>
-   <p class="hint">Aqui você muda nome, efeito, preços e formas de tudo, e cria produtos novos com os botões lá embaixo. Preços de 1 unidade, na primeira forma marcada. “Preço Forte” vazio = preço normal × o multiplicador da versão Forte. “Versão melhor” é o nome da versão forte (Forte, Fino…); deixe vazio se não existir. A lista padrão segue o livro da loja; o botão “Outros do caldeirão” traz o que o caldeirão faz mas não está no livro. Marque em quais formas o produto sai. Preço 0 aparece como “A definir”.</p>
+   <p class="hint">Aqui você muda nome, efeito, preços e formas de tudo, e cria produtos novos com os botões lá embaixo. Preços de 1 unidade, na primeira forma marcada. “Preço Forte” vazio ou 0 aparece como “A definir”. “Versão melhor” é o nome da versão forte (Forte, Fino…); deixe vazio se não existir. A lista padrão segue o livro da loja; o botão “Outros do caldeirão” traz o que o caldeirão faz mas não está no livro. Marque em quais formas o produto sai. Preço 0 aparece como “A definir”.</p>
    <input type="search" id="poSearch" placeholder="Buscar produto ou categoria…" aria-label="Buscar produto">
    <div class="scroll tall" style="margin-top:10px"><table id="potT" class="stack"></table></div>
    <p class="hint" style="margin-top:14px">Criar novo:</p>
@@ -269,9 +269,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--em)}
    <p class="hint">A forma multiplica o preço e soma um acréscimo fixo. Ex.: Tônico de Party = ×1 e +100 Bronze.</p>
    <h3 style="margin-top:6px">Forma</h3>
    <table id="formT"></table>
-   <h3>Versão Forte sem preço próprio</h3><p class="hint">Só vale para produtos com o “Preço Forte” vazio ou 0.</p>
-   <label class="f" style="max-width:200px"><span>Multiplicador do preço normal</span><input type="number" id="smP" min="0" step="any" inputmode="decimal"></label>
-   <h3>Qualidade</h3>
+      <h3>Qualidade</h3>
    <table id="qualT"></table>
    <h3>Cliente traz as ervas</h3>
    <label class="f" style="max-width:260px"><span>Desconto quando o cliente traz as ervas (%)</span><input type="number" id="ownP" min="0" max="100" step="any" inputmode="decimal"></label>
@@ -341,13 +339,13 @@ const LIVRO=[
   P('Cegueira','Arremessáveis','#1f1f2a',FT,[2],'Cega o alvo por 3 s (Forte: 5 s)'),
   P('Sal','Óleos','#e8e8e0',FT,[3],'Corta a cura do alvo por 6 s (Forte: 9 s)'),
   P('Fraqueza','Óleos','#484d48',FT,[3],'Diminui o dano de ataque do alvo por 8 s (Forte: Fraqueza II)'),
-  P('Âmbar','Óleos','#e0a02a',FT,[3],'Prende o alvo no âmbar por 1,5 s (1 s em jogadores); o golpe que estilhaça dá +30% de dano'),
-  P('Sangue','Óleos','#9b1b30',FT,[3],'Por 6 s, cada golpe cura você em 20% do dano causado'),
+  P('Âmbar','Óleos','#e0a02a',FT,[3],'Prende o alvo no âmbar por 1,5 s (Forte: 2 s; em jogadores, 1 s e 1,35 s); o golpe que estilhaça dá +30% de dano'),
+  P('Sangue','Óleos','#9b1b30',FT,[3],'Por 6 s, cada golpe cura você em 20% do dano causado (Forte: 30% por 8 s)'),
   P('Raiz','Óleos','#6b4a2a',FT,[3],'Prende o alvo no chão por 2,5 s (Forte: 3,5 s; em jogadores, 1,75 s e 2,5 s)'),
-  P('Cegueira','Óleos','#1f1f2a',FT,[3],'Cega o alvo por 4 s'),
+  P('Cegueira','Óleos','#1f1f2a',FT,[3],'Cega o alvo por 4 s (o Forte faz o mesmo: a Cegueira não fica mais forte)'),
   P('Veneno','Óleos','#4e9331',FT,[3],'Veneno de Goblin (1 de dano a cada 2 s) por 10 s (Forte: veneno mais forte)'),
   P('Peso','Óleos','#5a6c81',FT,[3],'Deixa o alvo mais lento por 6 s (Forte: mais lento)'),
-  P('Caçador','Óleos','#c0392b',FT,[3],'Marca o alvo por 20 s: a sua party vê ele a até 48 blocos')];
+  P('Caçador','Óleos','#c0392b',FT,[3],'Marca o alvo por 20 s: a sua party vê ele a até 48 blocos (Forte: 30 s)')];
 /* o caldeirão também faz estes, que não estão no livro da loja: o dono adiciona pelo botão na Tabela */
 const EXTRA=[
   P('Aquecedor','Especiais','#d65b3a','',[0],'Protege do frio','10'),
@@ -364,7 +362,7 @@ const TAB={'Combate':{'Ligeireza':[100,150],'Vigor':[50,100],'Couraça':[50,100]
  'Especiais':{'Viajante':[80,0],'Minerador':[80,0],'Pescador':[60,0],'Lenhador':[30,0],'Refrescante (Guaraná)':[100,0]},
  'Arremessáveis':{'Recuperação':[150,200],'Veneno de Goblin':[150,200],'Peso':[150,200],'Cegueira':[150,200]},
  'Óleos':{'Sal':[800,1000],'Fraqueza':[500,600],'Âmbar':[350,0],'Sangue':[300,0],'Raiz':[250,350],'Cegueira':[200,250],'Veneno':[200,250],'Peso':[200,250],'Caçador':[100,0]}};
-LIVRO.forEach(p=>{const t=TAB[p.g]?.[p.n];if(!t)return;p.v=t[0];p.v2=t[1];if(!t[1]){p.sn='';p.d=p.d.replace(/ \((Forte|Fino|Fina): [^)]*\)$/,'')}});
+LIVRO.forEach(p=>{const t=TAB[p.g]?.[p.n];if(!t)return;p.v=t[0];p.v2=t[1]});
 const DEF={rates:[10,10,10,10],coinN:['Bronze','Prata','Ouro','Diamante','Netherite'],
  pots:LIVRO,
  forms:[{n:'Tônico',m:1,a:0},{n:'Tônico de Party',m:1,a:100},{n:'Arremessável',m:1,a:0},{n:'Óleo',m:1,a:0}],
@@ -426,7 +424,7 @@ const gcol=g=>`var(${GCOL[g]||'--g-outros'})`;
 const UNIT={'Combate':'Tônicos de combate. No Tônico de Party, uma pessoa bebe e a party recebe o efeito com 60% da duração.','Utilidade':'Tônicos de utilidade. No Tônico de Party, uma pessoa bebe e a party recebe o efeito com 60% da duração.','Especiais':'Tônicos especiais, só para quem bebe.','Arremessáveis':'Jogue no chão: os efeitos bons pegam você e a sua party; os ruins não pegam a party.','Óleos':'Passe na arma: cada golpe enche o efeito no alvo e, quando enche, ele acontece (os comuns enchem em 5 golpes). Óleo Perfeito dura 30 golpes; Bom, 24.'};
 /* preço base é na primeira forma do produto; as outras formas são relativas a ela */
 /* preço = (preço normal ou Forte) × multiplicador da forma + acréscimo fixo da forma (em Bronze), tudo relativo à primeira forma do produto */
-const baseP=(p,va)=>va&&p.sn?(p.v2>0?p.v2*cv[p.c]:p.v*cv[p.c]*cfg.sm):p.v*cv[p.c];
+const baseP=(p,va)=>va&&p.sn?p.v2*cv[p.c]:p.v*cv[p.c];
 const unitP=(p,f,va,q)=>{if(!p)return 0;const F0=cfg.forms[p.fs[0]]||{m:1,a:0},Fx=cfg.forms[f]||F0,b=baseP(p,va);if(!(b>0))return 0;
  return(b*(Fx.m||1)/(F0.m||1)+(Fx.a-F0.a))*(1+(cfg.quals[q]?.p??0)/100)};
 const grpOf=p=>p.g||'Outros';
@@ -540,7 +538,7 @@ function renderPots(){const q=$('#poSearch').value.trim().toLowerCase();
 function renderCfg(){
  $('#coins').innerHTML=cfg.rates.map((_,i)=>i+1).map(c=>`<label style="display:flex;gap:10px;align-items:center;margin:6px 0;white-space:nowrap">1 ${esc(cfg.coinN[c])} =<input class="num" type="number" min="1" data-rate="${c-1}" value="${cfg.rates[c-1]}">${esc(cfg.coinN[c-1])}</label>`).join('');
  $('#round').value=cfg.round;
- for(const[id,k]of[['#ownP','own'],['#smP','sm']]){const e=$(id);if(document.activeElement!==e)e.value=cfg[k]}
+ for(const[id,k]of[['#ownP','own']]){const e=$(id);if(document.activeElement!==e)e.value=cfg[k]}
  $('#formT').innerHTML=`<tr><th>Forma</th><th>Multiplicador</th><th>Acréscimo (${esc(cfg.coinN[0])})</th></tr>`+cfg.forms.map((x,k)=>`<tr><td>${inp('forms',k,'n',x.n)}</td><td>${inp('forms',k,'m',x.m,'class="num" type="number" step="any" min="0"')}</td><td>${inp('forms',k,'a',x.a,'class="num" type="number" step="any" min="0"')}</td></tr>`).join('');
  $('#qualT').innerHTML='<tr><th>Qualidade</th><th>Acréscimo (%)</th><th></th></tr>'+cfg.quals.map((x,k)=>`<tr><td>${inp('quals',k,'n',x.n)}</td><td>${inp('quals',k,'p',x.p,'class="num" type="number" step="any"')}</td><td>${cfg.quals.length>1?del('quals',k):''}</td></tr>`).join('')+'<tr><td colspan="3"><button class="btn ghost sm" id="addQu">+ Qualidade</button></td></tr>';
  renderPots();

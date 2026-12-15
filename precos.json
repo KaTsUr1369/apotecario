@@ -326,11 +326,11 @@
    "n": "Âmbar",
    "g": "Óleos",
    "cor": "#e0a02a",
-   "sn": "",
+   "sn": "Forte",
    "fs": [
     3
    ],
-   "d": "Prende o alvo no âmbar por 1,5 s (1 s em jogadores); o golpe que estilhaça dá +30% de dano",
+   "d": "Prende o alvo no âmbar por 1,5 s (Forte: 2 s; em jogadores, 1 s e 1,35 s); o golpe que estilhaça dá +30% de dano",
    "tx": "",
    "hot": 0,
    "v": 350,
@@ -341,11 +341,11 @@
    "n": "Sangue",
    "g": "Óleos",
    "cor": "#9b1b30",
-   "sn": "",
+   "sn": "Forte",
    "fs": [
     3
    ],
-   "d": "Por 6 s, cada golpe cura você em 20% do dano causado",
+   "d": "Por 6 s, cada golpe cura você em 20% do dano causado (Forte: 30% por 8 s)",
    "tx": "",
    "hot": 0,
    "v": 300,
@@ -375,7 +375,7 @@
    "fs": [
     3
    ],
-   "d": "Cega o alvo por 4 s",
+   "d": "Cega o alvo por 4 s (o Forte faz o mesmo: a Cegueira não fica mais forte)",
    "tx": "",
    "hot": 0,
    "v": 200,
@@ -416,11 +416,11 @@
    "n": "Caçador",
    "g": "Óleos",
    "cor": "#c0392b",
-   "sn": "",
+   "sn": "Forte",
    "fs": [
     3
    ],
-   "d": "Marca o alvo por 20 s: a sua party vê ele a até 48 blocos",
+   "d": "Marca o alvo por 20 s: a sua party vê ele a até 48 blocos (Forte: 30 s)",
    "tx": "",
    "hot": 0,
    "v": 100,
