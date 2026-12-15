@@ -1,0 +1,628 @@
+{
+ "rates": [
+  10,
+  10,
+  10,
+  10
+ ],
+ "coinN": [
+  "Bronze",
+  "Prata",
+  "Ouro",
+  "Diamante",
+  "Netherite"
+ ],
+ "pots": [
+  {
+   "n": "Ligeireza",
+   "g": "Combate",
+   "cor": "#7cc3e8",
+   "sn": "Forte",
+   "fs": [
+    0,
+    1
+   ],
+   "d": "Velocidade de movimento +10% (Forte: +15%)",
+   "tx": "25 · Forte 35",
+   "hot": 0,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Vigor",
+   "g": "Combate",
+   "cor": "#d0612b",
+   "sn": "Forte",
+   "fs": [
+    0,
+    1
+   ],
+   "d": "Dano de ataque +10% (Forte: +15%)",
+   "tx": "25 · Forte 35",
+   "hot": 0,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Couraça",
+   "g": "Combate",
+   "cor": "#8a9bb0",
+   "sn": "Forte",
+   "fs": [
+    0,
+    1
+   ],
+   "d": "Redução de dano +10% (Forte: +15%)",
+   "tx": "25 · Forte 35",
+   "hot": 0,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Recuperação",
+   "g": "Combate",
+   "cor": "#e0465a",
+   "sn": "Forte",
+   "fs": [
+    0,
+    1
+   ],
+   "d": "Recupera cerca de 1 de vida por segundo",
+   "tx": "25 · Forte 35",
+   "hot": 0,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Olhos de Gato",
+   "g": "Utilidade",
+   "cor": "#2a3dad",
+   "sn": "Forte",
+   "fs": [
+    0,
+    1
+   ],
+   "d": "Visão noturna (Forte: dura mais)",
+   "tx": "15 · Forte 20",
+   "hot": 0,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Fôlego",
+   "g": "Utilidade",
+   "cor": "#2e5299",
+   "sn": "Forte",
+   "fs": [
+    0,
+    1
+   ],
+   "d": "Respiração aquática (Forte: dura mais)",
+   "tx": "15 · Forte 20",
+   "hot": 0,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Pele de Brasa",
+   "g": "Utilidade",
+   "cor": "#e49a3a",
+   "sn": "Forte",
+   "fs": [
+    0,
+    1
+   ],
+   "d": "Resistência ao fogo (Forte: dura mais)",
+   "tx": "15 · Forte 20",
+   "hot": 0,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Mola",
+   "g": "Utilidade",
+   "cor": "#3fbf5a",
+   "sn": "Forte",
+   "fs": [
+    0,
+    1
+   ],
+   "d": "Super pulo (Forte: dura mais)",
+   "tx": "15 · Forte 20",
+   "hot": 0,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Pena",
+   "g": "Utilidade",
+   "cor": "#e8d9c4",
+   "sn": "Forte",
+   "fs": [
+    0,
+    1
+   ],
+   "d": "Queda lenta (Forte: dura mais)",
+   "tx": "15 · Forte 20",
+   "hot": 0,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Refrescante (Guaraná)",
+   "g": "Especiais",
+   "cor": "#8fd8e8",
+   "sn": "",
+   "fs": [
+    0
+   ],
+   "d": "Gasta menos sede (melhor que o Viajante)",
+   "tx": "10",
+   "hot": 1,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Viajante",
+   "g": "Especiais",
+   "cor": "#c9a24a",
+   "sn": "",
+   "fs": [
+    0
+   ],
+   "d": "Mais velocidade fora de combate e gasta menos fome e sede",
+   "tx": "10",
+   "hot": 1,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Minerador",
+   "g": "Especiais",
+   "cor": "#8c6a4a",
+   "sn": "",
+   "fs": [
+    0
+   ],
+   "d": "Minera mais rápido e vê no escuro",
+   "tx": "10",
+   "hot": 1,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Pescador",
+   "g": "Especiais",
+   "cor": "#3a9ab8",
+   "sn": "",
+   "fs": [
+    0
+   ],
+   "d": "Peixe morde mais rápido e respira debaixo d’água",
+   "tx": "10",
+   "hot": 0,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Lenhador",
+   "g": "Especiais",
+   "cor": "#5d8a3a",
+   "sn": "",
+   "fs": [
+    0
+   ],
+   "d": "Corta lenha mais rápido",
+   "tx": "10",
+   "hot": 0,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Recuperação",
+   "g": "Arremessáveis",
+   "cor": "#e0465a",
+   "sn": "Forte",
+   "fs": [
+    2
+   ],
+   "d": "Recupera cerca de 1 de vida por segundo em você e na sua party",
+   "tx": "",
+   "hot": 0,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Veneno de Goblin",
+   "g": "Arremessáveis",
+   "cor": "#4e9331",
+   "sn": "Forte",
+   "fs": [
+    2
+   ],
+   "d": "Veneno de Goblin por 8 s (Forte: 12 s)",
+   "tx": "",
+   "hot": 0,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Peso",
+   "g": "Arremessáveis",
+   "cor": "#5a6c81",
+   "sn": "Forte",
+   "fs": [
+    2
+   ],
+   "d": "Reduz a velocidade de movimento",
+   "tx": "",
+   "hot": 0,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Cegueira",
+   "g": "Arremessáveis",
+   "cor": "#1f1f2a",
+   "sn": "Forte",
+   "fs": [
+    2
+   ],
+   "d": "Aplica o efeito Cegueira",
+   "tx": "",
+   "hot": 0,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Sal",
+   "g": "Óleos",
+   "cor": "#e8e8e0",
+   "sn": "Forte",
+   "fs": [
+    3
+   ],
+   "d": "Corta a cura do alvo por 6 s (Forte: 9 s)",
+   "tx": "",
+   "hot": 0,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Fraqueza",
+   "g": "Óleos",
+   "cor": "#484d48",
+   "sn": "Forte",
+   "fs": [
+    3
+   ],
+   "d": "Aplica o efeito Fraqueza",
+   "tx": "",
+   "hot": 0,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Âmbar",
+   "g": "Óleos",
+   "cor": "#e0a02a",
+   "sn": "Forte",
+   "fs": [
+    3
+   ],
+   "d": "Imobiliza; o próximo golpe dá +30%",
+   "tx": "",
+   "hot": 0,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Sangue",
+   "g": "Óleos",
+   "cor": "#9b1b30",
+   "sn": "Forte",
+   "fs": [
+    3
+   ],
+   "d": "Recupera parte do dano causado",
+   "tx": "",
+   "hot": 0,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Raiz",
+   "g": "Óleos",
+   "cor": "#6b4a2a",
+   "sn": "Forte",
+   "fs": [
+    3
+   ],
+   "d": "Prende o alvo no chão por alguns segundos",
+   "tx": "",
+   "hot": 0,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Cegueira",
+   "g": "Óleos",
+   "cor": "#1f1f2a",
+   "sn": "Forte",
+   "fs": [
+    3
+   ],
+   "d": "Aplica o efeito Cegueira",
+   "tx": "",
+   "hot": 0,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Veneno",
+   "g": "Óleos",
+   "cor": "#4e9331",
+   "sn": "Forte",
+   "fs": [
+    3
+   ],
+   "d": "Veneno de Goblin por 8 s (Forte: 12 s)",
+   "tx": "",
+   "hot": 0,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Peso",
+   "g": "Óleos",
+   "cor": "#5a6c81",
+   "sn": "Forte",
+   "fs": [
+    3
+   ],
+   "d": "Reduz a velocidade de movimento",
+   "tx": "",
+   "hot": 0,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Caçador",
+   "g": "Óleos",
+   "cor": "#c0392b",
+   "sn": "Forte",
+   "fs": [
+    3
+   ],
+   "d": "Marca o alvo para a sua party por alguns segundos",
+   "tx": "",
+   "hot": 0,
+   "v": 0,
+   "c": 1
+  }
+ ],
+ "forms": [
+  {
+   "n": "Tônico",
+   "m": 1
+  },
+  {
+   "n": "Tônico de Party",
+   "m": 2
+  },
+  {
+   "n": "Arremessável",
+   "m": 1
+  },
+  {
+   "n": "Óleo",
+   "m": 1
+  }
+ ],
+ "sm": 1.5,
+ "quals": [
+  {
+   "n": "Boa",
+   "p": 0
+  },
+  {
+   "n": "Perfeita",
+   "p": 25
+  }
+ ],
+ "own": 25,
+ "svcs": [
+  {
+   "n": "Fórmula Alquímica",
+   "d": "Papel com o caminho de uma receita (só outro apotecário entende); por fórmula",
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Passar óleo na sua arma",
+   "d": "Você traz a arma e o óleo; por vez",
+   "v": 0,
+   "c": 1
+  }
+ ],
+ "buy": [
+  {
+   "n": "Espiga de Lavanda",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Pluma de Celósia Azul",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Pluma de Celósia Ciano",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Pluma de Celósia Magenta",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Pluma de Celósia Laranja",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Pluma de Celósia Rosa",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Pluma de Celósia Vermelha",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Pluma de Celósia Amarela",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Folha de Agave",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Seiva de Agave",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Folha de Monstera",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Folha de Orelha-de-Elefante",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Folha de Iúca",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Flor de Iúca",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Flor de Cacto",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Polpa de Cacto",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Penacho",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Semente de Capim",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Tufo de Líquen Azul",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Flor de Edelvais",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Fronde de Samambaia",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Ramo de Salicórnia",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Folha de Sálvia-do-Pó",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Pena de Junco",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Chapéu-Lanterna",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Seiva de Dente-de-Sapo",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Pétala de Rosa-de-Areia",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Pétala de Lírio-da-Geada",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Tentáculo de Anêmona",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Pétala da Flor-do-Véu",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Garrafa de Vidro",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Pólvora",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Linha",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Favo de Mel",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Frasco de Sangue",
+   "v": 0,
+   "c": 0
+  }
+ ],
+ "round": "up",
+ "com": 10,
+ "notes": ""
+}
