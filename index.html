@@ -321,33 +321,33 @@ const EMBED=/*EMBED*/{"cfg":null,"remote":"precos.json","gh":{"owner":"KaTsUr136
 const P=(n,g,cor,sn,fs,d,tx='',hot=0)=>({n,g,cor,sn,fs,d,tx,hot,v:0,v2:0,c:0});
 const TP=[0,1],FT='Forte';
 const LIVRO=[
-  P('Ligeireza','Combate','#7cc3e8',FT,TP,'Velocidade de movimento +10% (Forte: +15%)','25 · Forte 35'),
-  P('Vigor','Combate','#d0612b',FT,TP,'Dano de ataque +10% (Forte: +15%)','25 · Forte 35'),
-  P('Couraça','Combate','#8a9bb0',FT,TP,'Redução de dano +10% (Forte: +15%)','25 · Forte 35'),
-  P('Recuperação','Combate','#e0465a',FT,TP,'Recupera cerca de 1 de vida por segundo','25 · Forte 35'),
-  P('Olhos de Gato','Utilidade','#2a3dad',FT,TP,'Visão noturna (Forte: dura mais)','15 · Forte 20'),
-  P('Fôlego','Utilidade','#2e5299',FT,TP,'Respiração aquática (Forte: dura mais)','15 · Forte 20'),
-  P('Pele de Brasa','Utilidade','#e49a3a',FT,TP,'Resistência ao fogo (Forte: dura mais)','15 · Forte 20'),
-  P('Mola','Utilidade','#3fbf5a',FT,TP,'Super pulo (Forte: dura mais)','15 · Forte 20'),
-  P('Pena','Utilidade','#e8d9c4',FT,TP,'Queda lenta (Forte: dura mais)','15 · Forte 20'),
-  P('Refrescante (Guaraná)','Especiais','#8fd8e8','',[0],'Gasta menos sede (melhor que o Viajante)','10',1),
-  P('Viajante','Especiais','#c9a24a','',[0],'Mais velocidade fora de combate e gasta menos fome e sede','10',1),
-  P('Minerador','Especiais','#8c6a4a','',[0],'Minera mais rápido e vê no escuro','10',1),
-  P('Pescador','Especiais','#3a9ab8','',[0],'Peixe morde mais rápido e respira debaixo d’água','10'),
-  P('Lenhador','Especiais','#5d8a3a','',[0],'Corta lenha mais rápido','10'),
-  P('Recuperação','Arremessáveis','#e0465a',FT,[2],'Recupera cerca de 1 de vida por segundo em você e na sua party'),
-  P('Veneno de Goblin','Arremessáveis','#4e9331',FT,[2],'Veneno de Goblin por 8 s (Forte: 12 s)'),
-  P('Peso','Arremessáveis','#5a6c81',FT,[2],'Reduz a velocidade de movimento'),
-  P('Cegueira','Arremessáveis','#1f1f2a',FT,[2],'Aplica o efeito Cegueira'),
+  P('Ligeireza','Combate','#7cc3e8',FT,TP,'Velocidade de movimento +10% por 3 min (Forte: +15% por 5 min)','25 · Forte 35'),
+  P('Vigor','Combate','#d0612b',FT,TP,'Dano de ataque +10% por 3 min (Forte: +15% por 5 min)','25 · Forte 35'),
+  P('Couraça','Combate','#8a9bb0',FT,TP,'Reduz o dano recebido em 10% por 3 min (Forte: 15% por 5 min)','25 · Forte 35'),
+  P('Recuperação','Combate','#e0465a',FT,TP,'Recupera 0,8 de vida por segundo durante 10 s (Forte: 1 por segundo durante 12 s)','25 · Forte 35'),
+  P('Olhos de Gato','Utilidade','#2a3dad',FT,TP,'Visão noturna por 3 min (Forte: 6 min)','15 · Forte 20'),
+  P('Fôlego','Utilidade','#2e5299',FT,TP,'Respiração aquática por 3 min (Forte: 6 min)','15 · Forte 20'),
+  P('Pele de Brasa','Utilidade','#e49a3a',FT,TP,'Resistência ao fogo por 3 min (Forte: 6 min)','15 · Forte 20'),
+  P('Mola','Utilidade','#3fbf5a',FT,TP,'Super pulo por 2 min (Forte: 4 min)','15 · Forte 20'),
+  P('Pena','Utilidade','#e8d9c4',FT,TP,'Queda lenta por 1 min (Forte: 3 min)','15 · Forte 20'),
+  P('Refrescante (Guaraná)','Especiais','#8fd8e8','',[0],'Gasta 50% menos sede por 20 min (melhor que o Viajante)','10',1),
+  P('Viajante','Especiais','#c9a24a','',[0],'+10% de velocidade fora de combate e 30% menos fome e sede, por 10 min','10',1),
+  P('Minerador','Especiais','#8c6a4a','',[0],'Minera 15% mais rápido e dá visão no escuro, por 10 min','10',1),
+  P('Pescador','Especiais','#3a9ab8','',[0],'Peixe morde 25% mais rápido e respira debaixo d’água, por 10 min','10'),
+  P('Lenhador','Especiais','#5d8a3a','',[0],'Corta lenha 20% mais rápido e dá 15% de chance de colheita extra, por 10 min','10'),
+  P('Recuperação','Arremessáveis','#e0465a',FT,[2],'Recupera 0,8 de vida por segundo durante 10 s em você e na party (Forte: 1 por segundo durante 12 s)'),
+  P('Veneno de Goblin','Arremessáveis','#4e9331',FT,[2],'Veneno de Goblin (1 de dano a cada 2 s) por 8 s (Forte: mais forte, 12 s)'),
+  P('Peso','Arremessáveis','#5a6c81',FT,[2],'Deixa o alvo mais lento por 6 s (Forte: mais lento, 10 s)'),
+  P('Cegueira','Arremessáveis','#1f1f2a',FT,[2],'Cega o alvo por 3 s (Forte: 5 s)'),
   P('Sal','Óleos','#e8e8e0',FT,[3],'Corta a cura do alvo por 6 s (Forte: 9 s)'),
-  P('Fraqueza','Óleos','#484d48',FT,[3],'Aplica o efeito Fraqueza'),
-  P('Âmbar','Óleos','#e0a02a',FT,[3],'Imobiliza; o próximo golpe dá +30%'),
-  P('Sangue','Óleos','#9b1b30',FT,[3],'Recupera parte do dano causado'),
-  P('Raiz','Óleos','#6b4a2a',FT,[3],'Prende o alvo no chão por alguns segundos'),
-  P('Cegueira','Óleos','#1f1f2a',FT,[3],'Aplica o efeito Cegueira'),
-  P('Veneno','Óleos','#4e9331',FT,[3],'Veneno de Goblin por 8 s (Forte: 12 s)'),
-  P('Peso','Óleos','#5a6c81',FT,[3],'Reduz a velocidade de movimento'),
-  P('Caçador','Óleos','#c0392b',FT,[3],'Marca o alvo para a sua party por alguns segundos')];
+  P('Fraqueza','Óleos','#484d48',FT,[3],'Diminui o dano de ataque do alvo por 8 s (Forte: Fraqueza II)'),
+  P('Âmbar','Óleos','#e0a02a',FT,[3],'Prende o alvo no âmbar por 1,5 s (1 s em jogadores); o golpe que estilhaça dá +30% de dano'),
+  P('Sangue','Óleos','#9b1b30',FT,[3],'Por 6 s, cada golpe cura você em 20% do dano causado'),
+  P('Raiz','Óleos','#6b4a2a',FT,[3],'Prende o alvo no chão por 2,5 s (Forte: 3,5 s; em jogadores, 1,75 s e 2,5 s)'),
+  P('Cegueira','Óleos','#1f1f2a',FT,[3],'Cega o alvo por 4 s'),
+  P('Veneno','Óleos','#4e9331',FT,[3],'Veneno de Goblin (1 de dano a cada 2 s) por 10 s (Forte: veneno mais forte)'),
+  P('Peso','Óleos','#5a6c81',FT,[3],'Deixa o alvo mais lento por 6 s (Forte: mais lento)'),
+  P('Caçador','Óleos','#c0392b',FT,[3],'Marca o alvo por 20 s: a sua party vê ele a até 48 blocos')];
 /* o caldeirão também faz estes, que não estão no livro da loja: o dono adiciona pelo botão na Tabela */
 const EXTRA=[
   P('Aquecedor','Especiais','#d65b3a','',[0],'Protege do frio','10'),
@@ -423,7 +423,7 @@ const cimg=(c,cl='ci')=>CIMG[c]?`<img class="${cl}" src="${CIMG[c]}" alt="">`:`<
 const coins=v=>{if(!(v>0))return`<span class="tbd">${TBD}</span>`;const p=split(rnd(v)),t=mix(rnd(v));return`<span class="cv" title="${esc(t)}"><span class="sr">${esc(t)}</span>${p.map(([n,c])=>`<span aria-hidden="true">${fmt(n)}${cimg(c)}</span>`).join('')}</span>`};
 const GCOL={'Combate':'--g-pocoes','Utilidade':'--g-tonicos','Especiais':'--g-oficio','Arremessáveis':'--g-venenos','Óleos':'--g-oleos','Outros do caldeirão':'--g-insumos'};
 const gcol=g=>`var(${GCOL[g]||'--g-outros'})`;
-const UNIT={'Combate':'Tônicos de combate. O Tônico de Party passa o efeito para toda a sua party.','Utilidade':'Tônicos de utilidade. O Tônico de Party passa o efeito para toda a sua party.','Especiais':'Tônicos especiais, só para quem bebe.','Arremessáveis':'Jogue no chão: os efeitos bons pegam você e a sua party; os ruins não pegam a party.','Óleos':'Imbui a sua arma com um efeito. Óleo Perfeito dura 30 golpes; Bom, 24.'};
+const UNIT={'Combate':'Tônicos de combate. No Tônico de Party, uma pessoa bebe e a party recebe o efeito com 60% da duração.','Utilidade':'Tônicos de utilidade. No Tônico de Party, uma pessoa bebe e a party recebe o efeito com 60% da duração.','Especiais':'Tônicos especiais, só para quem bebe.','Arremessáveis':'Jogue no chão: os efeitos bons pegam você e a sua party; os ruins não pegam a party.','Óleos':'Passe na arma: cada golpe enche o efeito no alvo e, quando enche, ele acontece (os comuns enchem em 5 golpes). Óleo Perfeito dura 30 golpes; Bom, 24.'};
 /* preço base é na primeira forma do produto; as outras formas são relativas a ela */
 /* preço = (preço normal ou Forte) × multiplicador da forma + acréscimo fixo da forma (em Bronze), tudo relativo à primeira forma do produto */
 const baseP=(p,va)=>va&&p.sn?(p.v2>0?p.v2*cv[p.c]:p.v*cv[p.c]*cfg.sm):p.v*cv[p.c];
@@ -593,7 +593,7 @@ function renderRules(){
  const ml=cfg.forms.map(x=>`${esc(x.n)} ×${fmt(x.m)}`).join(', ');
  const qs=cfg.quals.map(x=>`${esc(x.n)} ${x.p>0?'+':''}${fmt(x.p)}%`).join(', ');
  $('#rulesList').innerHTML=`<li>Tudo é feito pelo apotecário no Caldeirão Alquímico, com ervas.</li><li>Cada produto tem um preço normal e, quando existe, um preço Forte (veja o Cardápio).</li><li>${cfg.forms.filter(x=>x.a||x.m!==1).map(x=>`${esc(x.n)}: ${x.m!==1?'×'+fmt(x.m):''}${x.a?` +${esc(mix(x.a))}`:''}`).join('; ')||'A forma não muda o preço'}${cfg.forms.some(x=>x.a||x.m!==1)?' sobre o preço do tônico.':''}</li>${cfg.quals.some(x=>x.p)?`<li>Qualidade: ${qs}.</li>`:''}${cfg.own>0?`<li>Se você trouxer as ervas, sai ${fmt(cfg.own)}% mais barato.</li>`:''}<li>“${TBD}” = o preço ainda não foi definido pelo apotecário.</li><li>${conv}.</li>`;
- $('#infoList').innerHTML=`<li>No Noveris as poções do jogo normal não existem: só o apotecário faz poções.</li><li><b>Toxicidade:</b> cada poção bebida soma toxicidade (o número “Tox” no cardápio). Passou de 100, você fica Intoxicado. Ela zera em 1 hora.</li><li>Todos os tônicos de Combate e Utilidade têm versão normal e Forte: a Forte aumenta o efeito e a duração.</li><li><b>Tônico de Party:</b> uma pessoa bebe e o efeito vai para toda a party, com metade da duração e da toxicidade. Só para Combate e Utilidade.</li><li><b>Arremessáveis:</b> os efeitos bons pegam só você e a sua party; os ruins não pegam a party.</li><li><b>Óleos:</b> imbuem a sua arma com um efeito. Óleo Perfeito dura 30 golpes; Bom, 24.</li><li><b>Coliseu:</b> no máximo 3 consumíveis por luta.</li>`;
+ $('#infoList').innerHTML=`<li>No Noveris as poções do jogo normal não existem: só o apotecário faz poções.</li><li><b>Toxicidade:</b> cada poção bebida soma toxicidade (o número “Tox” no cardápio). Passou de 100, você fica Intoxicado. Ela zera em 1 hora.</li><li>Todos os tônicos de Combate e Utilidade têm versão normal e Forte: a Forte aumenta o efeito e a duração.</li><li><b>Tônico de Party:</b> uma pessoa bebe e o efeito vai para toda a party num raio de 8 blocos, com 60% da duração. Quem bebe ganha 20 de toxicidade; quem recebe, 10. Só para Combate e Utilidade.</li><li><b>Arremessáveis:</b> os efeitos bons pegam só você e a sua party; os ruins não pegam a party.</li><li><b>Óleos:</b> imbuem a sua arma com um efeito. Cada golpe enche o efeito no alvo e, quando enche, ele acontece; se você parar de bater por 3 s, ele começa a esvaziar. Óleo Perfeito dura 30 golpes; Bom, 24.</li><li><b>Coliseu:</b> no máximo 3 consumíveis por luta.</li>`;
  $('#notesView').textContent=cfg.notes||'Nenhuma regra extra.';
  if(document.activeElement!==$('#notes'))$('#notes').value=cfg.notes;
 }

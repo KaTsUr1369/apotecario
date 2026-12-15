@@ -22,7 +22,7 @@
     0,
     1
    ],
-   "d": "Velocidade de movimento +10% (Forte: +15%)",
+   "d": "Velocidade de movimento +10% por 3 min (Forte: +15% por 5 min)",
    "tx": "25 · Forte 35",
    "hot": 0,
    "v": 100,
@@ -38,7 +38,7 @@
     0,
     1
    ],
-   "d": "Dano de ataque +10% (Forte: +15%)",
+   "d": "Dano de ataque +10% por 3 min (Forte: +15% por 5 min)",
    "tx": "25 · Forte 35",
    "hot": 0,
    "v": 50,
@@ -54,7 +54,7 @@
     0,
     1
    ],
-   "d": "Redução de dano +10% (Forte: +15%)",
+   "d": "Reduz o dano recebido em 10% por 3 min (Forte: 15% por 5 min)",
    "tx": "25 · Forte 35",
    "hot": 0,
    "v": 50,
@@ -70,7 +70,7 @@
     0,
     1
    ],
-   "d": "Recupera cerca de 1 de vida por segundo",
+   "d": "Recupera 0,8 de vida por segundo durante 10 s (Forte: 1 por segundo durante 12 s)",
    "tx": "25 · Forte 35",
    "hot": 0,
    "v": 50,
@@ -86,7 +86,7 @@
     0,
     1
    ],
-   "d": "Visão noturna (Forte: dura mais)",
+   "d": "Visão noturna por 3 min (Forte: 6 min)",
    "tx": "15 · Forte 20",
    "hot": 0,
    "v": 50,
@@ -102,7 +102,7 @@
     0,
     1
    ],
-   "d": "Respiração aquática (Forte: dura mais)",
+   "d": "Respiração aquática por 3 min (Forte: 6 min)",
    "tx": "15 · Forte 20",
    "hot": 0,
    "v": 50,
@@ -118,7 +118,7 @@
     0,
     1
    ],
-   "d": "Resistência ao fogo (Forte: dura mais)",
+   "d": "Resistência ao fogo por 3 min (Forte: 6 min)",
    "tx": "15 · Forte 20",
    "hot": 0,
    "v": 50,
@@ -134,7 +134,7 @@
     0,
     1
    ],
-   "d": "Super pulo (Forte: dura mais)",
+   "d": "Super pulo por 2 min (Forte: 4 min)",
    "tx": "15 · Forte 20",
    "hot": 0,
    "v": 50,
@@ -150,7 +150,7 @@
     0,
     1
    ],
-   "d": "Queda lenta (Forte: dura mais)",
+   "d": "Queda lenta por 1 min (Forte: 3 min)",
    "tx": "15 · Forte 20",
    "hot": 0,
    "v": 50,
@@ -165,7 +165,7 @@
    "fs": [
     0
    ],
-   "d": "Gasta menos sede (melhor que o Viajante)",
+   "d": "Gasta 50% menos sede por 20 min (melhor que o Viajante)",
    "tx": "10",
    "hot": 1,
    "v": 100,
@@ -180,7 +180,7 @@
    "fs": [
     0
    ],
-   "d": "Mais velocidade fora de combate e gasta menos fome e sede",
+   "d": "+10% de velocidade fora de combate e 30% menos fome e sede, por 10 min",
    "tx": "10",
    "hot": 1,
    "v": 80,
@@ -195,7 +195,7 @@
    "fs": [
     0
    ],
-   "d": "Minera mais rápido e vê no escuro",
+   "d": "Minera 15% mais rápido e dá visão no escuro, por 10 min",
    "tx": "10",
    "hot": 1,
    "v": 80,
@@ -210,7 +210,7 @@
    "fs": [
     0
    ],
-   "d": "Peixe morde mais rápido e respira debaixo d’água",
+   "d": "Peixe morde 25% mais rápido e respira debaixo d’água, por 10 min",
    "tx": "10",
    "hot": 0,
    "v": 60,
@@ -225,7 +225,7 @@
    "fs": [
     0
    ],
-   "d": "Corta lenha mais rápido",
+   "d": "Corta lenha 20% mais rápido e dá 15% de chance de colheita extra, por 10 min",
    "tx": "10",
    "hot": 0,
    "v": 30,
@@ -240,7 +240,7 @@
    "fs": [
     2
    ],
-   "d": "Recupera cerca de 1 de vida por segundo em você e na sua party",
+   "d": "Recupera 0,8 de vida por segundo durante 10 s em você e na party (Forte: 1 por segundo durante 12 s)",
    "tx": "",
    "hot": 0,
    "v": 150,
@@ -255,7 +255,7 @@
    "fs": [
     2
    ],
-   "d": "Veneno de Goblin por 8 s (Forte: 12 s)",
+   "d": "Veneno de Goblin (1 de dano a cada 2 s) por 8 s (Forte: mais forte, 12 s)",
    "tx": "",
    "hot": 0,
    "v": 150,
@@ -270,7 +270,7 @@
    "fs": [
     2
    ],
-   "d": "Reduz a velocidade de movimento",
+   "d": "Deixa o alvo mais lento por 6 s (Forte: mais lento, 10 s)",
    "tx": "",
    "hot": 0,
    "v": 150,
@@ -285,7 +285,7 @@
    "fs": [
     2
    ],
-   "d": "Aplica o efeito Cegueira",
+   "d": "Cega o alvo por 3 s (Forte: 5 s)",
    "tx": "",
    "hot": 0,
    "v": 150,
@@ -315,7 +315,7 @@
    "fs": [
     3
    ],
-   "d": "Aplica o efeito Fraqueza",
+   "d": "Diminui o dano de ataque do alvo por 8 s (Forte: Fraqueza II)",
    "tx": "",
    "hot": 0,
    "v": 500,
@@ -330,7 +330,7 @@
    "fs": [
     3
    ],
-   "d": "Imobiliza; o próximo golpe dá +30%",
+   "d": "Prende o alvo no âmbar por 1,5 s (1 s em jogadores); o golpe que estilhaça dá +30% de dano",
    "tx": "",
    "hot": 0,
    "v": 350,
@@ -345,7 +345,7 @@
    "fs": [
     3
    ],
-   "d": "Recupera parte do dano causado",
+   "d": "Por 6 s, cada golpe cura você em 20% do dano causado",
    "tx": "",
    "hot": 0,
    "v": 300,
@@ -360,7 +360,7 @@
    "fs": [
     3
    ],
-   "d": "Prende o alvo no chão por alguns segundos",
+   "d": "Prende o alvo no chão por 2,5 s (Forte: 3,5 s; em jogadores, 1,75 s e 2,5 s)",
    "tx": "",
    "hot": 0,
    "v": 250,
@@ -375,7 +375,7 @@
    "fs": [
     3
    ],
-   "d": "Aplica o efeito Cegueira",
+   "d": "Cega o alvo por 4 s",
    "tx": "",
    "hot": 0,
    "v": 200,
@@ -390,7 +390,7 @@
    "fs": [
     3
    ],
-   "d": "Veneno de Goblin por 8 s (Forte: 12 s)",
+   "d": "Veneno de Goblin (1 de dano a cada 2 s) por 10 s (Forte: veneno mais forte)",
    "tx": "",
    "hot": 0,
    "v": 200,
@@ -405,7 +405,7 @@
    "fs": [
     3
    ],
-   "d": "Reduz a velocidade de movimento",
+   "d": "Deixa o alvo mais lento por 6 s (Forte: mais lento)",
    "tx": "",
    "hot": 0,
    "v": 200,
@@ -420,7 +420,7 @@
    "fs": [
     3
    ],
-   "d": "Marca o alvo para a sua party por alguns segundos",
+   "d": "Marca o alvo por 20 s: a sua party vê ele a até 48 blocos",
    "tx": "",
    "hot": 0,
    "v": 100,
