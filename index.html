@@ -258,18 +258,19 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--em)}
   <div class="row"><button class="btn" id="pubBtn">Publicar no site</button><span id="pubMsg" class="hint" style="margin:0">Tudo publicado.</span><button class="btn ghost" id="ghOut" style="margin-left:auto">Sair do modo dono</button></div>
  </div>
  <div class="cols">
-  <div class="card full"><h2>Tônicos, arremessáveis e óleos</h2>
-   <p class="hint">Preço base = 1 unidade normal, qualidade Boa, na primeira forma marcada. “Versão melhor” é o nome da versão forte (Forte, Fino…); deixe vazio se não existir. A lista padrão segue o livro da loja; o botão “Outros do caldeirão” traz o que o caldeirão faz mas não está no livro. Marque em quais formas o produto sai. Preço 0 aparece como “A definir”.</p>
+  <div class="card full"><h2>Tônicos, especiais, arremessáveis e óleos</h2>
+   <p class="hint">Aqui você muda nome, efeito, preços e formas de tudo, e cria produtos novos com os botões lá embaixo. Preços de 1 unidade, na primeira forma marcada. “Preço Forte” vazio = preço normal × o multiplicador da versão Forte. “Versão melhor” é o nome da versão forte (Forte, Fino…); deixe vazio se não existir. A lista padrão segue o livro da loja; o botão “Outros do caldeirão” traz o que o caldeirão faz mas não está no livro. Marque em quais formas o produto sai. Preço 0 aparece como “A definir”.</p>
    <input type="search" id="poSearch" placeholder="Buscar produto ou categoria…" aria-label="Buscar produto">
    <div class="scroll tall" style="margin-top:10px"><table id="potT" class="stack"></table></div>
-   <div class="row"><button class="btn ghost" id="addPo">+ Produto</button><button class="btn ghost" id="addMiss">+ Outros do caldeirão (fora do livro)</button></div>
+   <p class="hint" style="margin-top:14px">Criar novo:</p>
+   <div class="row" id="addKinds" style="margin-top:4px"><button class="btn ghost" data-kind="Combate">+ Tônico de Combate</button><button class="btn ghost" data-kind="Utilidade">+ Tônico de Utilidade</button><button class="btn ghost" data-kind="Especiais">+ Especial</button><button class="btn ghost" data-kind="Arremessáveis">+ Arremessável</button><button class="btn ghost" data-kind="Óleos">+ Óleo</button><button class="btn ghost" id="addPo">+ Outro produto</button><button class="btn ghost" id="addMiss">+ Outros do caldeirão (fora do livro)</button></div>
   </div>
   <div class="card"><h2>Formas, versão e qualidade</h2>
-   <p class="hint">Multiplicam o preço base. 1 = mesmo preço; 1,5 = metade a mais.</p>
+   <p class="hint">A forma multiplica o preço e soma um acréscimo fixo. Ex.: Tônico de Party = ×1 e +100 Bronze.</p>
    <h3 style="margin-top:6px">Forma</h3>
    <table id="formT"></table>
-   <h3>Versão Forte</h3>
-   <label class="f" style="max-width:200px"><span>Multiplicador</span><input type="number" id="smP" min="0" step="any" inputmode="decimal"></label>
+   <h3>Versão Forte sem preço próprio</h3><p class="hint">Só vale para produtos com o “Preço Forte” vazio ou 0.</p>
+   <label class="f" style="max-width:200px"><span>Multiplicador do preço normal</span><input type="number" id="smP" min="0" step="any" inputmode="decimal"></label>
    <h3>Qualidade</h3>
    <table id="qualT"></table>
    <h3>Cliente traz as ervas</h3>
@@ -317,7 +318,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--em)}
 {
 const EMBED=/*EMBED*/{"cfg":null,"remote":"precos.json","gh":{"owner":"KaTsUr1369","repo":"apotecario","path":"precos.json"}};
 /* Produtos = os do livro da loja (zonas do Caldeirão Alquímico do noveris_essentials). fs = formas: 0 Tônico, 1 Tônico de Party, 2 Arremessável, 3 Óleo */
-const P=(n,g,cor,sn,fs,d,tx='',hot=0)=>({n,g,cor,sn,fs,d,tx,hot,v:0,c:1});
+const P=(n,g,cor,sn,fs,d,tx='',hot=0)=>({n,g,cor,sn,fs,d,tx,hot,v:0,v2:0,c:0});
 const TP=[0,1],FT='Forte';
 const LIVRO=[
   P('Ligeireza','Combate','#7cc3e8',FT,TP,'Velocidade de movimento +10% (Forte: +15%)','25 · Forte 35'),
@@ -357,12 +358,19 @@ const EXTRA=[
   P('Reagente Arcano','Outros do caldeirão','#6b3fc4','Fino',[0],'Para o encantador: gasta metade das penas'),
   P('Tintura Medicinal','Outros do caldeirão','#d9435f','Fina',[0],'Para o curandeiro: remédio rende o dobro (Fina: mais forte e protege 5 min)'),
   P('Essência Aromática','Outros do caldeirão','#e08ac0','Fina',[0],'Para bebidas: efeito Especial por 60 s (Fina: 120 s)')];
+/* tabela de preços do dono (15/12), em Bronze: [normal, forte]; forte 0 = não tem versão Forte */
+const TAB={'Combate':{'Ligeireza':[100,150],'Vigor':[50,100],'Couraça':[50,100],'Recuperação':[50,100]},
+ 'Utilidade':{'Olhos de Gato':[50,100],'Fôlego':[50,100],'Pele de Brasa':[50,100],'Mola':[50,100],'Pena':[50,100]},
+ 'Especiais':{'Viajante':[80,0],'Minerador':[80,0],'Pescador':[60,0],'Lenhador':[30,0],'Refrescante (Guaraná)':[100,0]},
+ 'Arremessáveis':{'Recuperação':[150,200],'Veneno de Goblin':[150,200],'Peso':[150,200],'Cegueira':[150,200]},
+ 'Óleos':{'Sal':[800,1000],'Fraqueza':[500,600],'Âmbar':[350,0],'Sangue':[300,0],'Raiz':[250,350],'Cegueira':[200,250],'Veneno':[200,250],'Peso':[200,250],'Caçador':[100,0]}};
+LIVRO.forEach(p=>{const t=TAB[p.g]?.[p.n];if(!t)return;p.v=t[0];p.v2=t[1];if(!t[1]){p.sn='';p.d=p.d.replace(/ \((Forte|Fino|Fina): [^)]*\)$/,'')}});
 const DEF={rates:[10,10,10,10],coinN:['Bronze','Prata','Ouro','Diamante','Netherite'],
  pots:LIVRO,
- forms:[{n:'Tônico',m:1},{n:'Tônico de Party',m:2},{n:'Arremessável',m:1},{n:'Óleo',m:1}],
+ forms:[{n:'Tônico',m:1,a:0},{n:'Tônico de Party',m:1,a:100},{n:'Arremessável',m:1,a:0},{n:'Óleo',m:1,a:0}],
  sm:1.5,
- quals:[{n:'Boa',p:0},{n:'Perfeita',p:25}],
- own:25,
+ quals:[{n:'Boa',p:0},{n:'Perfeita',p:0}],
+ own:0,
  svcs:[{n:'Fórmula Alquímica',d:'Papel com o caminho de uma receita (só outro apotecário entende); por fórmula',v:0,c:1},
   {n:'Passar óleo na sua arma',d:'Você traz a arma e o óleo; por vez',v:0,c:1}],
  buy:['Espiga de Lavanda','Pluma de Celósia Azul','Pluma de Celósia Ciano','Pluma de Celósia Magenta','Pluma de Celósia Laranja','Pluma de Celósia Rosa','Pluma de Celósia Vermelha','Pluma de Celósia Amarela',
@@ -386,8 +394,8 @@ function sanitize(c){
  o.rates=o.coinN.slice(1).map((_,i)=>Math.max(1,num(Array.isArray(c.rates)?c.rates[i]:10,10)));
  const nc=o.coinN.length;
  if(Array.isArray(c.pots))o.pots=c.pots.map(p=>{let fs=Array.isArray(p.fs)?[...new Set(p.fs.map(f=>Math.trunc(num(f,-1))).filter(f=>f>=0&&f<NF))].sort():[0];if(!fs.length)fs=[0];
-  return{n:String(p.n??''),g:String(p.g??''),cor:hex(p.cor),sn:String(p.sn??''),fs,d:String(p.d??''),tx:String(p.tx??''),hot:p.hot?1:0,v:Math.max(0,num(p.v)),c:ix(p.c,nc)}});
- if(Array.isArray(c.forms)&&c.forms.length===NF)o.forms=c.forms.map((x,i)=>({n:String(x.n??DEF.forms[i].n),m:Math.max(0,num(x.m,1))}));
+  return{n:String(p.n??''),g:String(p.g??''),cor:hex(p.cor),sn:String(p.sn??''),fs,d:String(p.d??''),tx:String(p.tx??''),hot:p.hot?1:0,v:Math.max(0,num(p.v)),v2:Math.max(0,num(p.v2)),c:ix(p.c,nc)}});
+ if(Array.isArray(c.forms)&&c.forms.length===NF)o.forms=c.forms.map((x,i)=>({n:String(x.n??DEF.forms[i].n),m:Math.max(0,num(x.m,1)),a:Math.max(0,num(x.a))}));
  o.sm=Math.max(0,num(c.sm,DEF.sm));
  if(Array.isArray(c.quals)&&c.quals.length)o.quals=c.quals.map(q=>({n:String(q.n??''),p:Math.max(-100,num(q.p))}));
  const fx=a=>a.map(u=>({n:String(u.n??''),d:String(u.d??''),v:Math.max(0,num(u.v)),c:ix(u.c,nc)}));
@@ -417,8 +425,10 @@ const GCOL={'Combate':'--g-pocoes','Utilidade':'--g-tonicos','Especiais':'--g-of
 const gcol=g=>`var(${GCOL[g]||'--g-outros'})`;
 const UNIT={'Combate':'Tônicos de combate. O Tônico de Party passa o efeito para toda a sua party.','Utilidade':'Tônicos de utilidade. O Tônico de Party passa o efeito para toda a sua party.','Especiais':'Tônicos especiais, só para quem bebe.','Arremessáveis':'Jogue no chão: os efeitos bons pegam você e a sua party; os ruins não pegam a party.','Óleos':'Imbui a sua arma com um efeito. Óleo Perfeito dura 30 golpes; Bom, 24.'};
 /* preço base é na primeira forma do produto; as outras formas são relativas a ela */
-const unitP=(p,f,va,q)=>{if(!p)return 0;const f0=cfg.forms[p.fs[0]]?.m||1;
- return p.v*cv[p.c]*(cfg.forms[f]?.m??1)/f0*(va&&p.sn?cfg.sm:1)*(1+(cfg.quals[q]?.p??0)/100)};
+/* preço = (preço normal ou Forte) × multiplicador da forma + acréscimo fixo da forma (em Bronze), tudo relativo à primeira forma do produto */
+const baseP=(p,va)=>va&&p.sn?(p.v2>0?p.v2*cv[p.c]:p.v*cv[p.c]*cfg.sm):p.v*cv[p.c];
+const unitP=(p,f,va,q)=>{if(!p)return 0;const F0=cfg.forms[p.fs[0]]||{m:1,a:0},Fx=cfg.forms[f]||F0,b=baseP(p,va);if(!(b>0))return 0;
+ return(b*(Fx.m||1)/(F0.m||1)+(Fx.a-F0.a))*(1+(cfg.quals[q]?.p??0)/100)};
 const grpOf=p=>p.g||'Outros';
 const vial=p=>`<i class="vial" style="--pc:${hex(p.cor)}" aria-hidden="true"></i>`;
 const vName=(p,va)=>va&&p.sn?p.sn:'Normal';
@@ -445,7 +455,7 @@ function renderMenu(){
  const q=$('#mSearch').value.trim().toLowerCase();
  const qn=cfg.quals.filter((x,i)=>i&&x.p).map(x=>`${esc(x.n)} ${x.p>0?'+':''}${fmt(x.p)}%`);
  $('#legend').innerHTML=`<h2 class="lgh">Valor das moedas</h2><div class="rates">`+cfg.coinN.slice(1).map((n,i)=>`<div class="rt"><div class="rtc"><b>${fmt(cfg.rates[i])}</b>${cimg(i)}<span class="eqs">=</span><b>1</b>${cimg(i+1)}</div><small>${fmt(cfg.rates[i])} ${esc(cfg.coinN[i])} = 1 ${esc(n)}</small></div>`).join('')+
-  `</div><p class="lgn">Preços na qualidade <b>${esc(cfg.quals[0]?.n||'')}</b>${qn.length?' · '+qn.join(' · '):''}.${cfg.own>0?` Trouxe as ervas? <b>${fmt(cfg.own)}% de desconto</b>.`:''} Só o apotecário faz poções no Noveris.</p>`;
+  `</div><p class="lgn">${qn.length?`Preços na qualidade <b>${esc(cfg.quals[0]?.n||'')}</b> · ${qn.join(' · ')}. `:''}${cfg.forms.filter(x=>x.a).map(x=>`${esc(x.n)}: <b>+${esc(mix(x.a))}</b>. `).join('')}${cfg.own>0?` Trouxe as ervas? <b>${fmt(cfg.own)}% de desconto</b>.`:''} Só o apotecário faz poções no Noveris.</p>`;
  const cs=cats();if(selG!=='Todos'&&selG!=='Serviços'&&!cs.includes(selG))selG='Todos';
  $('#catPick').innerHTML=['Todos',...cs,'Serviços'].map(g=>`<button data-g="${esc(g)}" aria-pressed="${!q&&g===selG}">${g!=='Todos'&&g!=='Serviços'?`<i class="chip" style="--c:${gcol(g)}"></i>`:''}${esc(g)}</button>`).join('');
  const gs={};cfg.pots.forEach((p,i)=>{const g=grpOf(p);if(q?!(p.n+' '+g+' '+p.d).toLowerCase().includes(q):(selG!=='Todos'&&selG!==g))return;(gs[g]??=[]).push(i)});
@@ -476,7 +486,7 @@ function lineHtml(L,i){
   body=`<div class="it">${F('Produto',`<select data-i="${i}" data-f="i" aria-label="Produto">${potOpts(L.i)}</select>`)}</div>`+
    F('Forma',`<select data-i="${i}" data-f="f" aria-label="Forma">${p.fs.map(k=>`<option value="${k}"${k==L.f?' selected':''}>${esc(cfg.forms[k].n)}</option>`).join('')}</select>`)+
    F('Versão',`<select data-i="${i}" data-f="va" aria-label="Versão"${p.sn?'':' disabled'}><option value="0">Normal</option>${p.sn?`<option value="1"${L.va?' selected':''}>${esc(p.sn)}</option>`:''}</select>`)+
-   (cfg.quals.length>1?F('Qualidade',`<select data-i="${i}" data-f="q" aria-label="Qualidade">${cfg.quals.map((x,k)=>`<option value="${k}"${k==L.q?' selected':''}>${esc(x.n)}</option>`).join('')}</select>`):'');
+   (cfg.quals.length>1&&cfg.quals.some(x=>x.p)?F('Qualidade',`<select data-i="${i}" data-f="q" aria-label="Qualidade">${cfg.quals.map((x,k)=>`<option value="${k}"${k==L.q?' selected':''}>${esc(x.n)}</option>`).join('')}</select>`):'');
   if(cfg.own>0)extra=`<label class="own"><input type="checkbox" data-i="${i}" data-f="own"${L.own?' checked':''}>Trago as ervas</label>`}
  else body=`<div class="it">${F('Serviço',`<select data-i="${i}" data-f="i" aria-label="Serviço">${cfg.svcs.map((u,k)=>`<option value="${k}"${k==L.i?' selected':''}>${esc(u.n)}</option>`).join('')}</select>`)}</div>`;
  return`<div class="line${L.k==='svc'?' one':''}"><div class="lt">${i+1}. ${L.k==='pot'?'Produto':'Serviço'}</div>${body}<div class="lf">${F('Qtd',`<input type="number" min="1" value="${L.n}" data-i="${i}" data-f="n" aria-label="Quantidade">`)}${extra}<div class="pr"><span class="pl">Preço</span><span id="pr${i}">${esc(pt(calc(L).b))}</span></div><button class="x" data-del="${i}" aria-label="Remover">×</button></div><div class="det" id="dt${i}">${detHtml(L)}</div></div>`;
@@ -510,7 +520,7 @@ $('#addSvc').onclick=()=>{if(!cfg.svcs.length)return toast('Nenhum serviço cada
 $('#clear').onclick=()=>{order=[];xd=0;$('#xDisc').value='';store('apot-xd',0);refresh(1)};
 if(xd)$('#xDisc').value=xd;
 $('#xDisc').addEventListener('input',e=>{xd=Math.min(100,Math.max(0,num(e.target.value)));store('apot-xd',xd);result()});
-const lineName=L=>{if(L.k==='pot'){const p=cfg.pots[L.i];return`${p.n}${L.va&&p.sn?' '+p.sn:''} – ${cfg.forms[L.f].n}${cfg.quals.length>1?', '+cfg.quals[L.q].n:''}${L.own&&cfg.own>0?' (com suas ervas)':''}`}return cfg.svcs[L.i]?.n||'?'};
+const lineName=L=>{if(L.k==='pot'){const p=cfg.pots[L.i];return`${p.n}${L.va&&p.sn?' '+p.sn:''} – ${cfg.forms[L.f].n}${cfg.quals.length>1&&cfg.quals.some(x=>x.p)?', '+cfg.quals[L.q].n:''}${L.own&&cfg.own>0?' (com suas ervas)':''}`}return cfg.svcs[L.i]?.n||'?'};
 $('#copyQuote').onclick=()=>{const{tot,sub}=result();
  const ls=order.map(L=>`${L.n}x ${lineName(L)}: ${pt(calc(L).b)}`);
  navigator.clipboard.writeText(ls.join('\n')+(xd>0?`\nDesconto: ${fmt(xd)}% (−${mix(sub-tot)})`:'')+`\nTotal: ${mix(tot)}`).then(()=>toast('Orçamento copiado'),()=>toast('Não foi possível copiar'))};
@@ -525,13 +535,13 @@ const inp=(a,i,k,v,extra='')=>`<input data-a="${a}" data-i="${i}" data-k="${k}" 
 const del=(a,i)=>`<button class="x" data-rm="${a}" data-i="${i}" aria-label="Remover">×</button>`;
 const td=(l,h)=>`<td data-l="${l}">${h}</td>`;
 function renderPots(){const q=$('#poSearch').value.trim().toLowerCase();
- $('#potT').innerHTML='<thead><tr><th>Cor</th><th>Produto</th><th>Categoria</th><th>Efeito</th><th>Versão melhor</th><th>Toxicidade</th><th>Queridinho</th><th>Formas</th><th>Preço base</th><th>Moeda</th><th></th></tr></thead><tbody>'+cfg.pots.map((p,i)=>(q&&!(p.n+' '+p.g).toLowerCase().includes(q))?'':`<tr>${td('Cor',inp('pots',i,'cor',p.cor,'type="color" aria-label="Cor"'))}${td('Produto',inp('pots',i,'n',p.n))}${td('Categoria',inp('pots',i,'g',p.g,'list="pcats"'))}${td('Efeito',inp('pots',i,'d',p.d,'style="min-width:260px"'))}${td('Versão melhor',inp('pots',i,'sn',p.sn,'list="snames" placeholder="nenhuma" style="min-width:110px"'))}${td('Toxicidade',inp('pots',i,'tx',p.tx,'placeholder="—" style="min-width:120px"'))}${td('Queridinho',`<input type="checkbox" data-a="pots" data-i="${i}" data-k="hot"${p.hot?' checked':''} aria-label="Queridinho">`)}${td('Formas',cfg.forms.map((f,k)=>`<label style="display:inline-flex;gap:4px;align-items:center;margin-right:8px;white-space:nowrap"><input type="checkbox" data-a="pots" data-i="${i}" data-k="fs" data-fk="${k}"${p.fs.includes(k)?' checked':''}>${esc(f.n)}</label>`).join(''))}${td('Preço base',inp('pots',i,'v',p.v,'class="num" type="number" step="any" min="0"'))}${td('Moeda',`<select data-a="pots" data-i="${i}" data-k="c">${cs(p.c)}</select>`)}<td>${del('pots',i)}</td></tr>`).join('')+'</tbody>'+
+ $('#potT').innerHTML='<thead><tr><th>Cor</th><th>Produto</th><th>Categoria</th><th>Efeito</th><th>Versão melhor</th><th>Toxicidade</th><th>Queridinho</th><th>Formas</th><th>Preço normal</th><th>Preço Forte</th><th>Moeda</th><th></th></tr></thead><tbody>'+cfg.pots.map((p,i)=>(q&&!(p.n+' '+p.g).toLowerCase().includes(q))?'':`<tr>${td('Cor',inp('pots',i,'cor',p.cor,'type="color" aria-label="Cor"'))}${td('Produto',inp('pots',i,'n',p.n))}${td('Categoria',inp('pots',i,'g',p.g,'list="pcats"'))}${td('Efeito',inp('pots',i,'d',p.d,'style="min-width:260px"'))}${td('Versão melhor',inp('pots',i,'sn',p.sn,'list="snames" placeholder="nenhuma" style="min-width:110px"'))}${td('Toxicidade',inp('pots',i,'tx',p.tx,'placeholder="—" style="min-width:120px"'))}${td('Queridinho',`<input type="checkbox" data-a="pots" data-i="${i}" data-k="hot"${p.hot?' checked':''} aria-label="Queridinho">`)}${td('Formas',cfg.forms.map((f,k)=>`<label style="display:inline-flex;gap:4px;align-items:center;margin-right:8px;white-space:nowrap"><input type="checkbox" data-a="pots" data-i="${i}" data-k="fs" data-fk="${k}"${p.fs.includes(k)?' checked':''}>${esc(f.n)}</label>`).join(''))}${td('Preço normal',inp('pots',i,'v',p.v,'class="num" type="number" step="any" min="0"'))}${td('Preço Forte',inp('pots',i,'v2',p.v2,'class="num" type="number" step="any" min="0" placeholder="auto"'))}${td('Moeda',`<select data-a="pots" data-i="${i}" data-k="c">${cs(p.c)}</select>`)}<td>${del('pots',i)}</td></tr>`).join('')+'</tbody>'+
  `<datalist id="pcats">${cats().map(g=>`<option value="${esc(g)}">`).join('')}</datalist><datalist id="snames"><option value="Forte"><option value="Longo"><option value="Fino"><option value="Fina"></datalist>`}
 function renderCfg(){
  $('#coins').innerHTML=cfg.rates.map((_,i)=>i+1).map(c=>`<label style="display:flex;gap:10px;align-items:center;margin:6px 0;white-space:nowrap">1 ${esc(cfg.coinN[c])} =<input class="num" type="number" min="1" data-rate="${c-1}" value="${cfg.rates[c-1]}">${esc(cfg.coinN[c-1])}</label>`).join('');
  $('#round').value=cfg.round;
  for(const[id,k]of[['#ownP','own'],['#smP','sm']]){const e=$(id);if(document.activeElement!==e)e.value=cfg[k]}
- $('#formT').innerHTML='<tr><th>Forma</th><th>Multiplicador</th></tr>'+cfg.forms.map((x,k)=>`<tr><td>${inp('forms',k,'n',x.n)}</td><td>${inp('forms',k,'m',x.m,'class="num" type="number" step="any" min="0"')}</td></tr>`).join('');
+ $('#formT').innerHTML=`<tr><th>Forma</th><th>Multiplicador</th><th>Acréscimo (${esc(cfg.coinN[0])})</th></tr>`+cfg.forms.map((x,k)=>`<tr><td>${inp('forms',k,'n',x.n)}</td><td>${inp('forms',k,'m',x.m,'class="num" type="number" step="any" min="0"')}</td><td>${inp('forms',k,'a',x.a,'class="num" type="number" step="any" min="0"')}</td></tr>`).join('');
  $('#qualT').innerHTML='<tr><th>Qualidade</th><th>Acréscimo (%)</th><th></th></tr>'+cfg.quals.map((x,k)=>`<tr><td>${inp('quals',k,'n',x.n)}</td><td>${inp('quals',k,'p',x.p,'class="num" type="number" step="any"')}</td><td>${cfg.quals.length>1?del('quals',k):''}</td></tr>`).join('')+'<tr><td colspan="3"><button class="btn ghost sm" id="addQu">+ Qualidade</button></td></tr>';
  renderPots();
  const fx=(a,arr,desc)=>'<thead><tr><th>'+(a==='buy'?'Item':'Serviço')+'</th>'+(desc?'<th>Descrição</th>':'')+'<th>Preço</th><th>Moeda</th><th></th></tr></thead><tbody>'+arr.map((u,i)=>`<tr>${td('Nome',inp(a,i,'n',u.n))}${desc?td('Descrição',inp(a,i,'d',u.d)):''}${td('Preço',inp(a,i,'v',u.v,'class="num" type="number" step="any" min="0"'))}${td('Moeda',`<select data-a="${a}" data-i="${i}" data-k="c">${cs(u.c)}</select>`)}<td>${del(a,i)}</td></tr>`).join('')+'</tbody>';
@@ -559,7 +569,15 @@ tab.addEventListener('click',e=>{const t=e.target;if(!isOwner)return;
  if(kind)order=order.filter(L=>{if(L.k!==kind)return true;if(L.i===i)return false;if(L.i>i)L.i--;return true});
  if(a==='quals')order.forEach(L=>{if(L.k!=='pot')return;if(L.q===i)L.q=0;else if(L.q>i)L.q--});
  renderCfg();cfgChanged()});
-$('#addPo').onclick=()=>{$('#poSearch').value='';cfg.pots.push({n:'Novo produto',g:(cfg.pots[cfg.pots.length-1]||{}).g||'Outros',cor:'#7a5cc4',sn:'',fs:[0],d:'',tx:'',hot:0,v:0,c:1});renderCfg();cfgChanged()};
+/* cada tipo já vem com as formas, a versão Forte e a categoria certas */
+const KINDS={'Combate':{n:'Novo tônico',fs:[0,1],sn:'Forte',cor:'#e0566a'},'Utilidade':{n:'Novo tônico',fs:[0,1],sn:'Forte',cor:'#5b9bd5'},'Especiais':{n:'Novo especial',fs:[0],sn:'',cor:'#d9b45a'},'Arremessáveis':{n:'Novo arremessável',fs:[2],sn:'Forte',cor:'#7fbf5a'},'Óleos':{n:'Novo óleo',fs:[3],sn:'Forte',cor:'#e0a02a'}};
+$('#addKinds').addEventListener('click',e=>{const g=e.target.closest('button')?.dataset.kind;if(!g||!isOwner)return;const k=KINDS[g];
+ const np={n:k.n,g,cor:k.cor,sn:k.sn,fs:[...k.fs],d:'',tx:'',hot:0,v:0,v2:0,c:0};
+ let at=-1;cfg.pots.forEach((p,i)=>{if(p.g===g)at=i});cfg.pots.splice(at<0?cfg.pots.length:at+1,0,np);
+ const ni=at<0?cfg.pots.length-1:at+1;order.forEach(L=>{if(L.k==='pot'&&L.i>=ni)L.i++});
+ $('#poSearch').value='';renderCfg();cfgChanged();
+ const el=document.querySelector(`#potT input[data-i="${ni}"][data-k="n"]`);if(el){el.scrollIntoView({block:'center'});el.select()}toast(k.n+' criado em '+g)});
+$('#addPo').onclick=()=>{$('#poSearch').value='';cfg.pots.push({n:'Novo produto',g:(cfg.pots[cfg.pots.length-1]||{}).g||'Outros',cor:'#7a5cc4',sn:'',fs:[0],d:'',tx:'',hot:0,v:0,v2:0,c:0});renderCfg();cfgChanged()};
 $('#addMiss').onclick=()=>{const has=new Set(cfg.pots.map(p=>p.n+'|'+p.g));const add=EXTRA.filter(p=>!has.has(p.n+'|'+p.g));if(!add.length)return toast('Já estão todos na tabela');cfg.pots.push(...clone(add));renderCfg();cfgChanged();toast(add.length+' adicionados: '+add.map(p=>p.n).join(', '))};
 $('#addSv').onclick=()=>{cfg.svcs.push({n:'Novo serviço',d:'',v:0,c:1});renderCfg();cfgChanged()};
 $('#addBuy').onclick=()=>{cfg.buy.push({n:'Novo item',v:0,c:0});renderCfg();cfgChanged()};
@@ -574,7 +592,7 @@ function renderRules(){
  const conv=cfg.coinN.slice(1).map((n,i)=>`1 ${esc(n)} = ${fmt(cfg.rates[i])} ${esc(cfg.coinN[i])}`).join(' · ');
  const ml=cfg.forms.map(x=>`${esc(x.n)} ×${fmt(x.m)}`).join(', ');
  const qs=cfg.quals.map(x=>`${esc(x.n)} ${x.p>0?'+':''}${fmt(x.p)}%`).join(', ');
- $('#rulesList').innerHTML=`<li>Tudo é feito pelo apotecário no Caldeirão Alquímico, com ervas.</li><li>Cada produto tem um preço base (1 unidade normal, qualidade ${esc(cfg.quals[0]?.n||'')}).</li><li>A forma muda o preço: ${ml}. O Tônico de Party só existe para os tônicos de Combate e Utilidade.</li><li>A versão Forte custa ×${fmt(cfg.sm)}.</li>${cfg.quals.length>1?`<li>Qualidade: ${qs}.</li>`:''}${cfg.own>0?`<li>Se você trouxer as ervas, sai ${fmt(cfg.own)}% mais barato.</li>`:''}<li>“${TBD}” = o preço ainda não foi definido pelo apotecário.</li><li>${conv}.</li>`;
+ $('#rulesList').innerHTML=`<li>Tudo é feito pelo apotecário no Caldeirão Alquímico, com ervas.</li><li>Cada produto tem um preço normal e, quando existe, um preço Forte (veja o Cardápio).</li><li>${cfg.forms.filter(x=>x.a||x.m!==1).map(x=>`${esc(x.n)}: ${x.m!==1?'×'+fmt(x.m):''}${x.a?` +${esc(mix(x.a))}`:''}`).join('; ')||'A forma não muda o preço'}${cfg.forms.some(x=>x.a||x.m!==1)?' sobre o preço do tônico.':''}</li>${cfg.quals.some(x=>x.p)?`<li>Qualidade: ${qs}.</li>`:''}${cfg.own>0?`<li>Se você trouxer as ervas, sai ${fmt(cfg.own)}% mais barato.</li>`:''}<li>“${TBD}” = o preço ainda não foi definido pelo apotecário.</li><li>${conv}.</li>`;
  $('#infoList').innerHTML=`<li>No Noveris as poções do jogo normal não existem: só o apotecário faz poções.</li><li><b>Toxicidade:</b> cada poção bebida soma toxicidade (o número “Tox” no cardápio). Passou de 100, você fica Intoxicado. Ela zera em 1 hora.</li><li>Todos os tônicos de Combate e Utilidade têm versão normal e Forte: a Forte aumenta o efeito e a duração.</li><li><b>Tônico de Party:</b> uma pessoa bebe e o efeito vai para toda a party, com metade da duração e da toxicidade. Só para Combate e Utilidade.</li><li><b>Arremessáveis:</b> os efeitos bons pegam só você e a sua party; os ruins não pegam a party.</li><li><b>Óleos:</b> imbuem a sua arma com um efeito. Óleo Perfeito dura 30 golpes; Bom, 24.</li><li><b>Coliseu:</b> no máximo 3 consumíveis por luta.</li>`;
  $('#notesView').textContent=cfg.notes||'Nenhuma regra extra.';
  if(document.activeElement!==$('#notes'))$('#notes').value=cfg.notes;

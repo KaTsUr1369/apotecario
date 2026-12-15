@@ -25,8 +25,9 @@
    "d": "Velocidade de movimento +10% (Forte: +15%)",
    "tx": "25 · Forte 35",
    "hot": 0,
-   "v": 0,
-   "c": 1
+   "v": 100,
+   "v2": 150,
+   "c": 0
   },
   {
    "n": "Vigor",
@@ -40,8 +41,9 @@
    "d": "Dano de ataque +10% (Forte: +15%)",
    "tx": "25 · Forte 35",
    "hot": 0,
-   "v": 0,
-   "c": 1
+   "v": 50,
+   "v2": 100,
+   "c": 0
   },
   {
    "n": "Couraça",
@@ -55,8 +57,9 @@
    "d": "Redução de dano +10% (Forte: +15%)",
    "tx": "25 · Forte 35",
    "hot": 0,
-   "v": 0,
-   "c": 1
+   "v": 50,
+   "v2": 100,
+   "c": 0
   },
   {
    "n": "Recuperação",
@@ -70,8 +73,9 @@
    "d": "Recupera cerca de 1 de vida por segundo",
    "tx": "25 · Forte 35",
    "hot": 0,
-   "v": 0,
-   "c": 1
+   "v": 50,
+   "v2": 100,
+   "c": 0
   },
   {
    "n": "Olhos de Gato",
@@ -85,8 +89,9 @@
    "d": "Visão noturna (Forte: dura mais)",
    "tx": "15 · Forte 20",
    "hot": 0,
-   "v": 0,
-   "c": 1
+   "v": 50,
+   "v2": 100,
+   "c": 0
   },
   {
    "n": "Fôlego",
@@ -100,8 +105,9 @@
    "d": "Respiração aquática (Forte: dura mais)",
    "tx": "15 · Forte 20",
    "hot": 0,
-   "v": 0,
-   "c": 1
+   "v": 50,
+   "v2": 100,
+   "c": 0
   },
   {
    "n": "Pele de Brasa",
@@ -115,8 +121,9 @@
    "d": "Resistência ao fogo (Forte: dura mais)",
    "tx": "15 · Forte 20",
    "hot": 0,
-   "v": 0,
-   "c": 1
+   "v": 50,
+   "v2": 100,
+   "c": 0
   },
   {
    "n": "Mola",
@@ -130,8 +137,9 @@
    "d": "Super pulo (Forte: dura mais)",
    "tx": "15 · Forte 20",
    "hot": 0,
-   "v": 0,
-   "c": 1
+   "v": 50,
+   "v2": 100,
+   "c": 0
   },
   {
    "n": "Pena",
@@ -145,8 +153,9 @@
    "d": "Queda lenta (Forte: dura mais)",
    "tx": "15 · Forte 20",
    "hot": 0,
-   "v": 0,
-   "c": 1
+   "v": 50,
+   "v2": 100,
+   "c": 0
   },
   {
    "n": "Refrescante (Guaraná)",
@@ -159,8 +168,9 @@
    "d": "Gasta menos sede (melhor que o Viajante)",
    "tx": "10",
    "hot": 1,
-   "v": 0,
-   "c": 1
+   "v": 100,
+   "v2": 0,
+   "c": 0
   },
   {
    "n": "Viajante",
@@ -173,8 +183,9 @@
    "d": "Mais velocidade fora de combate e gasta menos fome e sede",
    "tx": "10",
    "hot": 1,
-   "v": 0,
-   "c": 1
+   "v": 80,
+   "v2": 0,
+   "c": 0
   },
   {
    "n": "Minerador",
@@ -187,8 +198,9 @@
    "d": "Minera mais rápido e vê no escuro",
    "tx": "10",
    "hot": 1,
-   "v": 0,
-   "c": 1
+   "v": 80,
+   "v2": 0,
+   "c": 0
   },
   {
    "n": "Pescador",
@@ -201,8 +213,9 @@
    "d": "Peixe morde mais rápido e respira debaixo d’água",
    "tx": "10",
    "hot": 0,
-   "v": 0,
-   "c": 1
+   "v": 60,
+   "v2": 0,
+   "c": 0
   },
   {
    "n": "Lenhador",
@@ -215,8 +228,9 @@
    "d": "Corta lenha mais rápido",
    "tx": "10",
    "hot": 0,
-   "v": 0,
-   "c": 1
+   "v": 30,
+   "v2": 0,
+   "c": 0
   },
   {
    "n": "Recuperação",
@@ -229,8 +243,9 @@
    "d": "Recupera cerca de 1 de vida por segundo em você e na sua party",
    "tx": "",
    "hot": 0,
-   "v": 0,
-   "c": 1
+   "v": 150,
+   "v2": 200,
+   "c": 0
   },
   {
    "n": "Veneno de Goblin",
@@ -243,8 +258,9 @@
    "d": "Veneno de Goblin por 8 s (Forte: 12 s)",
    "tx": "",
    "hot": 0,
-   "v": 0,
-   "c": 1
+   "v": 150,
+   "v2": 200,
+   "c": 0
   },
   {
    "n": "Peso",
@@ -257,8 +273,9 @@
    "d": "Reduz a velocidade de movimento",
    "tx": "",
    "hot": 0,
-   "v": 0,
-   "c": 1
+   "v": 150,
+   "v2": 200,
+   "c": 0
   },
   {
    "n": "Cegueira",
@@ -271,8 +288,9 @@
    "d": "Aplica o efeito Cegueira",
    "tx": "",
    "hot": 0,
-   "v": 0,
-   "c": 1
+   "v": 150,
+   "v2": 200,
+   "c": 0
   },
   {
    "n": "Sal",
@@ -285,8 +303,9 @@
    "d": "Corta a cura do alvo por 6 s (Forte: 9 s)",
    "tx": "",
    "hot": 0,
-   "v": 0,
-   "c": 1
+   "v": 800,
+   "v2": 1000,
+   "c": 0
   },
   {
    "n": "Fraqueza",
@@ -299,36 +318,39 @@
    "d": "Aplica o efeito Fraqueza",
    "tx": "",
    "hot": 0,
-   "v": 0,
-   "c": 1
+   "v": 500,
+   "v2": 600,
+   "c": 0
   },
   {
    "n": "Âmbar",
    "g": "Óleos",
    "cor": "#e0a02a",
-   "sn": "Forte",
+   "sn": "",
    "fs": [
     3
    ],
    "d": "Imobiliza; o próximo golpe dá +30%",
    "tx": "",
    "hot": 0,
-   "v": 0,
-   "c": 1
+   "v": 350,
+   "v2": 0,
+   "c": 0
   },
   {
    "n": "Sangue",
    "g": "Óleos",
    "cor": "#9b1b30",
-   "sn": "Forte",
+   "sn": "",
    "fs": [
     3
    ],
    "d": "Recupera parte do dano causado",
    "tx": "",
    "hot": 0,
-   "v": 0,
-   "c": 1
+   "v": 300,
+   "v2": 0,
+   "c": 0
   },
   {
    "n": "Raiz",
@@ -341,8 +363,9 @@
    "d": "Prende o alvo no chão por alguns segundos",
    "tx": "",
    "hot": 0,
-   "v": 0,
-   "c": 1
+   "v": 250,
+   "v2": 350,
+   "c": 0
   },
   {
    "n": "Cegueira",
@@ -355,8 +378,9 @@
    "d": "Aplica o efeito Cegueira",
    "tx": "",
    "hot": 0,
-   "v": 0,
-   "c": 1
+   "v": 200,
+   "v2": 250,
+   "c": 0
   },
   {
    "n": "Veneno",
@@ -369,8 +393,9 @@
    "d": "Veneno de Goblin por 8 s (Forte: 12 s)",
    "tx": "",
    "hot": 0,
-   "v": 0,
-   "c": 1
+   "v": 200,
+   "v2": 250,
+   "c": 0
   },
   {
    "n": "Peso",
@@ -383,40 +408,46 @@
    "d": "Reduz a velocidade de movimento",
    "tx": "",
    "hot": 0,
-   "v": 0,
-   "c": 1
+   "v": 200,
+   "v2": 250,
+   "c": 0
   },
   {
    "n": "Caçador",
    "g": "Óleos",
    "cor": "#c0392b",
-   "sn": "Forte",
+   "sn": "",
    "fs": [
     3
    ],
    "d": "Marca o alvo para a sua party por alguns segundos",
    "tx": "",
    "hot": 0,
-   "v": 0,
-   "c": 1
+   "v": 100,
+   "v2": 0,
+   "c": 0
   }
  ],
  "forms": [
   {
    "n": "Tônico",
-   "m": 1
+   "m": 1,
+   "a": 0
   },
   {
    "n": "Tônico de Party",
-   "m": 2
+   "m": 1,
+   "a": 100
   },
   {
    "n": "Arremessável",
-   "m": 1
+   "m": 1,
+   "a": 0
   },
   {
    "n": "Óleo",
-   "m": 1
+   "m": 1,
+   "a": 0
   }
  ],
  "sm": 1.5,
@@ -427,10 +458,10 @@
   },
   {
    "n": "Perfeita",
-   "p": 25
+   "p": 0
   }
  ],
- "own": 25,
+ "own": 0,
  "svcs": [
   {
    "n": "Fórmula Alquímica",
