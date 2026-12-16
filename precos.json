@@ -233,6 +233,21 @@
    "c": 0
   },
   {
+   "n": "Antídoto",
+   "g": "Especiais",
+   "cor": "#d9b45a",
+   "sn": "Forte",
+   "fs": [
+    0
+   ],
+   "d": "Remove efeitos de óleo (e tônicos negativos) e da alguns segundos de imunidade. Forte remove wither e veneno",
+   "tx": "10",
+   "hot": 0,
+   "v": 200,
+   "v2": 300,
+   "c": 0
+  },
+  {
    "n": "Recuperação",
    "g": "Arremessáveis",
    "cor": "#e0465a",
